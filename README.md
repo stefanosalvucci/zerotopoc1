@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🐾 PetFinder Italia
 
-## Getting Started
+> **Progetto realizzato durante [Zero to POC](https://www.stefanosalvucci.com/it/webinar/zero-to-poc)** — il webinar live di [Stefano Salvucci](https://www.stefanosalvucci.com) dove un'idea viene trasformata in un prototipo funzionante, in diretta, con l'AI.
 
-First, run the development server:
+## L'idea
+
+Un'app italiana per segnalare animali domestici smarriti (cani, gatti, cavalli), contrassegnarli come ritrovati e consultare eventi formativi con esperti del settore pet.
+
+## Funzionalità
+
+- **📋 Segnala smarrimento** — Form per inserire nome, tipo, razza, zona, descrizione, contatto e foto
+- **🔍 Cerca animale** — Lista con filtri per tipo animale, stato (smarrito/ritrovato) e ricerca testuale
+- **✅ Segna come ritrovato** — Aggiorna lo stato dell'animale con data di ritrovamento
+- **📅 Eventi formativi** — Lista eventi con esperti su prevenzione, comportamento, salute e formazione
+- **📝 Iscrizione eventi** — Barra posti in tempo reale e conferma iscrizione
+- **💾 Persistenza** — Dati salvati in localStorage
+
+## Tech Stack
+
+- **Next.js 16** (App Router)
+- **React 19** + TypeScript
+- **Tailwind CSS 4**
+- Nessun database — stato in-memory con React Context + localStorage
+- Nessun backend separato
+
+## Quick Start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# → http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Struttura
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+app/
+├── page.tsx                  # Home / Dashboard
+├── segnalazioni/
+│   ├── page.tsx              # Lista segnalazioni + filtri
+│   └── [id]/page.tsx         # Dettaglio animale
+├── nuova-segnalazione/
+│   └── page.tsx              # Form nuova segnalazione
+├── eventi/
+│   ├── page.tsx              # Lista eventi
+│   └── [id]/page.tsx         # Dettaglio evento + iscrizione
+└── simulatore/               # Simulatore
+components/                   # Navbar, Footer, Card, Badge
+lib/                          # Tipi, store, dati mock
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Cos'è Zero to POC?
 
-## Learn More
+**Zero to POC** è un webinar live dove:
 
-To learn more about Next.js, take a look at the following resources:
+1. 📩 I partecipanti propongono un'idea di progetto
+2. 🎲 Un progetto viene estratto a caso tra le proposte
+3. 🔨 Viene costruito da zero, in diretta, con l'AI
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+L'iscrizione è gratuita → [**Riserva il tuo posto**](https://www.stefanosalvucci.com/it/webinar/zero-to-poc)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+*Built live by [Stefano Salvucci](https://www.stefanosalvucci.com) · © 2026*
